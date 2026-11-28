@@ -1303,10 +1303,13 @@ button.btn-social:hover{transform:translateY(-2px)}
   46%{z-index:6}
   100%{transform:translateY(calc(-8% / var(--s) - 50%)) scale(1);z-index:6;opacity:1}}
 .polaroid.grande{animation:none;transform:translateY(calc(-8% / var(--s) - 50%));z-index:6;opacity:1}
-.polaroid.cade,.polaroid.grande.cade{animation:cade2 1.1s cubic-bezier(.5,0,.9,.5) forwards}
+.polaroid.cade,.polaroid.grande.cade{animation:cade2 1.15s linear forwards}
 @keyframes cade2{
-  0%{transform:translateY(calc(-8% / var(--s) - 50%)) scale(1);z-index:6;opacity:1}
-  100%{transform:translateY(calc(50% / var(--s) - 50% + 70vh)) scale(calc(1.3 / var(--s))) rotate(9deg);z-index:6;opacity:0}}
+  0%{transform:translateY(calc(-8% / var(--s) - 50%)) scale(1);z-index:6;opacity:1;animation-timing-function:cubic-bezier(.3,0,.2,1)}
+  12%{transform:translateY(calc(-8% / var(--s) - 50% - 6px)) scale(1.02);z-index:6;opacity:1;animation-timing-function:cubic-bezier(.55,0,.25,1)}
+  62%{transform:translateY(calc(50% / var(--s) - 50% + 6px)) scale(calc(.82 / var(--s)));z-index:6;opacity:1}
+  63%{z-index:-1}
+  100%{transform:translateY(calc(-25% / var(--s) - 50%)) scale(calc(.82 / var(--s)));z-index:-1;opacity:1}}
 .polaroid figcaption{left:calc(8px * var(--s));right:calc(8px * var(--s));bottom:calc(8px * var(--s));font-size:calc(12px * var(--s))}
 .polaroid-foto.vuota::after{font-size:calc(18px * var(--s))}
 /* X di chiusura: dentro l'angolo della foto, sottile e oro */
@@ -1320,3 +1323,5 @@ button.btn-social:hover{transform:translateY(-2px)}
 .polaroid-freccia{width:42px;height:42px;margin-top:-21px}
 .polaroid-freccia svg{width:18px;height:18px;stroke-width:2}
 .polaroid-freccia.sx{left:-21px}.polaroid-freccia.dx{right:-21px}
+/* in chiusura la X e le frecce spariscono subito */
+.polaroid.cade .polaroid-chiudi,.polaroid.cade .polaroid-freccia{opacity:0;transition:opacity .12s ease}

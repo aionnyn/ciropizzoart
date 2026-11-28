@@ -481,6 +481,12 @@
     pol.classList.remove('esce', 'grande'); void pol.offsetWidth; pol.classList.add('cade');
   }
   $('#polaroid-chiudi').addEventListener('click', chiudiFoto);
+  // toccando fuori dalla foto si chiude anche lei
+  document.addEventListener('click', function (e) {
+    var pol = $('#polaroid');
+    if (pol.hidden || !pol.classList.contains('grande') || pol.contains(e.target) || e.target.closest('#scatto')) return;
+    chiudiFoto();
+  });
   $('#scatto').addEventListener('click', function () { fermaDito(); scatta(); });
   // entrando nella pagina un dito preme da solo lo scatto; si può sempre scattare anche a mano
   var timerDito = [];
