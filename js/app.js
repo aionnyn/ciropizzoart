@@ -364,8 +364,7 @@
   }
   function calzaA(f) {
     calzaF = Math.max(0, Math.min(1, f));
-    calze(traccia1, balza1, LT1, 1, 70, .8, 34); // la gamba dietro ha sempre la calza
-    var l = calze(traccia, pizzo, LT, calzaF, 70, .8, 28);
+        var l = calze(traccia, pizzo, LT, 1 - calzaF, 0, 1, 9); // scendendo la calza si sfila
     calza.setAttribute('aria-valuenow', Math.round(calzaF * 100));
     disegnaCalza();
   }
@@ -409,8 +408,8 @@
     var su = calzaF > .9, h = $('#calza-hint');
     h.textContent = t(su ? 'calza_hint_ok' : 'calza_hint');
     h.classList.toggle('lampeggia', calzaF < .05);
-    $('#calza-btn').textContent = t(su ? 'calza_giu' : 'calza_btn');
-    $('#calza-testo').classList.toggle('aperto', su);
+    $('#calza-btn').textContent = t(su ? 'calza_btn' : 'calza_giu');
+    $('#calza-testo').classList.toggle('aperto', calzaF > .5);
   }
   (function () {
     var tirando = false, y0 = 0, f0 = 0;

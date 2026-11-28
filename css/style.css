@@ -1279,10 +1279,7 @@ button.btn-social:hover{transform:translateY(-2px)}
 .calza-pista{position:relative;width:100%;height:calc(min(72vw,310px) * 1368 / 1086 + 300px);display:flex;justify-content:center}
 .calza-pista .calza-scena{position:sticky;top:96px;align-self:flex-start;cursor:grab;touch-action:pan-y}
 
-/* boudoir: le gambe con le calze, dall'immagine scelta */
-.calza-pista{height:auto !important;display:block}
-.calza-pista .calza-scena{position:relative;top:auto;aspect-ratio:473/657;width:min(78vw,360px);margin:0 auto;cursor:default}
-.calza-scena .gambe-vecchie{display:none}
-.gambe-foto{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 22px rgba(0,0,0,.35))}
-#calza-btn,#calza-hint{display:none !important}
-#calza-testo{opacity:1;transform:none}
+/* boudoir: le gambe della foto; scorrendo la calza della gamba alzata si sfila e si rimette */
+.calza-pista{height:calc(min(74vw,330px) * 657 / 473 + 300px)}
+.calza-pista .calza-scena{aspect-ratio:473/657;width:min(74vw,330px)}
+.gambe-svg{width:100%;height:100%;display:block;filter:drop-shadow(0 22px 22px rgba(0,0,0,.35))}
