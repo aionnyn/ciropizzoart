@@ -446,8 +446,8 @@
     var h = $('#oro-hint'); h.classList.remove('lampeggia'); h.style.opacity = 0;
     pol.hidden = false; pol.classList.remove('esce', 'cade', 'grande'); void pol.offsetWidth; pol.classList.add('esce');
     pol.onanimationend = function (e) {
-      if (e.animationName === 'esce') { pol.classList.add('grande'); $('#polaroid-chiudi').focus({ preventScroll: true }); }
-      if (e.animationName === 'cade') { pol.hidden = true; pol.classList.remove('cade', 'grande'); }
+      if (e.animationName === 'esce' || e.animationName === 'esce2') { pol.classList.add('grande'); $('#polaroid-chiudi').focus({ preventScroll: true }); }
+      if (e.animationName === 'cade' || e.animationName === 'cade2') { pol.hidden = true; pol.classList.remove('cade', 'grande'); }
     };
     $('#fumetto-scatto').classList.add('via');
     var h = $('#oro-hint'); h.classList.remove('lampeggia'); h.style.opacity = 0;
