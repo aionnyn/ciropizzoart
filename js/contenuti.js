@@ -53,7 +53,7 @@ window.SITO = {
     //   { foto: 'foto/galleria/diva.jpg', titolo: 'La diva', tipo: 'boudoir', anno: '2026', en: { titolo: 'The diva' } },
     { foto: 'foto/galleria/ritratto-grano.jpg', titolo: 'Nel grano, al tramonto', tipo: 'ritratto', en: { titolo: 'In the wheat, at sunset' } },
     { foto: 'foto/galleria/ritratto-velo.jpg', titolo: 'Il velo rosso', tipo: 'ritratto', en: { titolo: 'The red veil' } },
-    { foto: 'foto/galleria/ritratto-rose.jpg', titolo: 'Rose e tradizione', tipo: 'ritratto', en: { titolo: 'Roses and tradition' } },
+    { foto: 'foto/galleria/ritratto-fieno.jpg', titolo: 'Luce d’estate', tipo: 'ritratto', en: { titolo: 'Summer light' } },
     { foto: 'foto/galleria/ritratto-ombra.jpg', titolo: 'Tra le ombre', tipo: 'ritratto', en: { titolo: 'Among the shadows' } },
     { foto: 'foto/galleria/ritratto-fuoco.jpg', titolo: 'Luce di fuoco', tipo: 'ritratto', en: { titolo: 'Firelight' } },
     { foto: 'foto/galleria/ritratto-blu.jpg', titolo: 'Notte blu', tipo: 'ritratto', en: { titolo: 'Blue night' } }
