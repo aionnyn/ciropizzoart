@@ -439,7 +439,7 @@
       anima(260, function (e) { macchinaA(72 * e); }, function () { b.disabled = false; });
     });
     scatti++;
-    var v = (SITO.galleria || []); if (!v.length) return;
+    var v = (SITO.ritratti || []); if (!v.length) return;
     fotoIdx = (scatti - 1) % v.length;
     var pol = $('#polaroid');
     mostraFotoPolaroid(false);
@@ -455,7 +455,7 @@
   macchinaA(72);
   var fotoIdx = 0;
   function mostraFotoPolaroid(rifai) {
-    var v = SITO.galleria || []; if (!v.length) return;
+    var v = SITO.ritratti || []; if (!v.length) return;
     var o = loc(v[fotoIdx]), img = $('#polaroid-img');
     $('.polaroid-foto').classList.toggle('vuota', !o.foto);
     if (o.foto) { img.src = o.foto; img.alt = o.titolo; } else { img.removeAttribute('src'); img.alt = ''; }
@@ -463,7 +463,7 @@
     if (rifai) { img.classList.remove('rifai'); void img.offsetWidth; img.classList.add('rifai'); }
   }
   function cambiaFoto(d) {
-    var v = SITO.galleria || []; if (!v.length) return;
+    var v = SITO.ritratti || []; if (!v.length) return;
     fotoIdx = (fotoIdx + d + v.length) % v.length; mostraFotoPolaroid(true);
   }
   $('#polaroid-prec').addEventListener('click', function () { cambiaFoto(-1); });

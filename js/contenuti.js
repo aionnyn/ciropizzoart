@@ -51,6 +51,17 @@ window.SITO = {
     // ★ Caselle vuote "Coming soon": quando arrivano le opere di Ciro,
     //   scrivi il percorso in foto e il titolo, per esempio:
     //   { foto: 'foto/galleria/diva.jpg', titolo: 'La diva', tipo: 'boudoir', anno: '2026', en: { titolo: 'The diva' } },
+    { foto: '', titolo: '', tipo: 'foto' },
+    { foto: '', titolo: '', tipo: 'foto' },
+    { foto: '', titolo: '', tipo: 'foto' },
+    { foto: '', titolo: '', tipo: 'foto' },
+    { foto: '', titolo: '', tipo: 'foto' },
+    { foto: '', titolo: '', tipo: 'foto' }
+  ],
+
+  /* ---------- RITRATTI: le foto che escono dalla macchina fotografica ----------
+     nella pagina "Ritratto d'autore". Non compaiono nella galleria delle opere. */
+  ritratti: [
     { foto: 'foto/galleria/ritratto-grano.jpg', titolo: 'Nel grano, al tramonto', tipo: 'ritratto', en: { titolo: 'In the wheat, at sunset' } },
     { foto: 'foto/galleria/ritratto-velo.jpg', titolo: 'Il velo rosso', tipo: 'ritratto', en: { titolo: 'The red veil' } },
     { foto: 'foto/galleria/ritratto-fieno.jpg', titolo: 'Luce d’estate', tipo: 'ritratto', en: { titolo: 'Summer light' } },
