@@ -366,6 +366,8 @@
     calzaF = Math.max(0, Math.min(1, f));
         var l = calze(traccia, pizzo, LT, 1 - calzaF, 0, 1, 9); // scendendo la calza si sfila
     calza.setAttribute('aria-valuenow', Math.round(calzaF * 100));
+    var bordo = document.getElementById('gamba-bordo');
+    if (bordo) bordo.style.opacity = Math.min(1, calzaF / .1);
     disegnaCalza();
   }
   // nel boudoir: la gamba resta ferma sullo schermo e la calza segue lo scorrimento
