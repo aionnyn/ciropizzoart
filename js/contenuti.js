@@ -54,9 +54,9 @@ window.SITO = {
     { foto: 'foto/galleria/ritratto-grano.jpg', titolo: 'Nel grano, al tramonto', tipo: 'ritratto', en: { titolo: 'In the wheat, at sunset' } },
     { foto: 'foto/galleria/ritratto-velo.jpg', titolo: 'Il velo rosso', tipo: 'ritratto', en: { titolo: 'The red veil' } },
     { foto: 'foto/galleria/ritratto-rose.jpg', titolo: 'Rose e tradizione', tipo: 'ritratto', en: { titolo: 'Roses and tradition' } },
-    { foto: '', titolo: '', tipo: 'foto' },
-    { foto: '', titolo: '', tipo: 'foto' },
-    { foto: '', titolo: '', tipo: 'foto' }
+    { foto: 'foto/galleria/ritratto-ombra.jpg', titolo: 'Tra le ombre', tipo: 'ritratto', en: { titolo: 'Among the shadows' } },
+    { foto: 'foto/galleria/ritratto-fuoco.jpg', titolo: 'Luce di fuoco', tipo: 'ritratto', en: { titolo: 'Firelight' } },
+    { foto: 'foto/galleria/ritratto-blu.jpg', titolo: 'Notte blu', tipo: 'ritratto', en: { titolo: 'Blue night' } }
   ],
 
   /* ---------- PACCHETTI (camera "Regala una scena") ----------
