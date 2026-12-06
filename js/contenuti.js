@@ -70,6 +70,22 @@ window.SITO = {
     { foto: 'foto/galleria/ritratto-blu.jpg', titolo: 'Notte blu', tipo: 'ritratto', en: { titolo: 'Blue night' } }
   ],
 
+  /* ---------- BOUDOIR: foto della pagina Boudoir (senza estensione: -p.jpg miniatura, .jpg grande) ---------- */
+  boudoir: [
+    'foto/boudoir/boudoir-01',
+    'foto/boudoir/boudoir-02',
+    'foto/boudoir/boudoir-03',
+    'foto/boudoir/boudoir-04',
+    'foto/boudoir/boudoir-05',
+    'foto/boudoir/boudoir-06',
+    'foto/boudoir/boudoir-07',
+    'foto/boudoir/boudoir-08',
+    'foto/boudoir/boudoir-09',
+    'foto/boudoir/boudoir-10',
+    'foto/boudoir/boudoir-11',
+    'foto/boudoir/boudoir-12'
+  ],
+
   /* ---------- PACCHETTI (camera "Regala una scena") ----------
      ★ DA CONFERMARE CON CIRO: contenuti e prezzi.
      prezzo vuoto ''  →  sul sito appare solo il simbolo €. */

@@ -807,6 +807,52 @@
     });
   })();
 
+  /* ================= BOUDOIR · le foto ================= */
+  (function () {
+    var lista = SITO.boudoir || [], str = $('#boud-striscia'), vis = $('#boud-visore');
+    if (!str || !vis || !lista.length) return;
+    var ora = 0, aperto = false;
+    lista.forEach(function (f, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Boudoir ' + (k + 1) + ' / ' + lista.length);
+      b.innerHTML = '<img src="' + f + '-p.jpg" alt="Boudoir · Ciro Pizzo" loading="lazy">';
+      b.addEventListener('click', function () { apri(k); });
+      str.appendChild(b);
+    });
+    function mostra(k) {
+      ora = (k + lista.length) % lista.length;
+      var img = $('#bv-img'), fig = $('#bv-foto');
+      img.src = lista[ora] + '.jpg';
+      $('#bv-conta').textContent = (ora + 1) + ' / ' + lista.length;
+      fig.classList.remove('pop'); void fig.offsetWidth; fig.classList.add('pop');
+      new Image().src = lista[(ora + 1) % lista.length] + '.jpg';
+    }
+    function apri(k) { mostra(k); vis.classList.remove('esce'); vis.hidden = false; aperto = true; $('#bv-chiudi').focus({ preventScroll: true }); }
+    function chiudi() {
+      if (!aperto) return; aperto = false;
+      vis.classList.add('esce');
+      setTimeout(function () { vis.hidden = true; vis.classList.remove('esce'); }, 300);
+    }
+    $('#bv-chiudi').addEventListener('click', function (e) { e.stopPropagation(); chiudi(); });
+    $('#bv-prec').addEventListener('click', function (e) { e.stopPropagation(); mostra(ora - 1); });
+    $('#bv-succ').addEventListener('click', function (e) { e.stopPropagation(); mostra(ora + 1); });
+    vis.addEventListener('click', function (e) { if (e.target === vis) chiudi(); });
+    document.addEventListener('keydown', function (e) {
+      if (!aperto) return;
+      if (e.key === 'Escape') { e.stopPropagation(); chiudi(); }
+      else if (e.key === 'ArrowLeft') { e.stopPropagation(); mostra(ora - 1); }
+      else if (e.key === 'ArrowRight') { e.stopPropagation(); mostra(ora + 1); }
+    }, true);
+    var x0 = null;
+    vis.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    vis.addEventListener('touchend', function (e) {
+      if (x0 == null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) mostra(ora + (dx < 0 ? 1 : -1));
+    });
+  })();
+
   /* ================= VII · L'ORACOLO DI EROS ================= */
   var box = $('#oracolo');
   var orc = { q: -1, punti: {}, ultima: 'E' };
@@ -1181,7 +1227,7 @@
   }
   // sul telefono: scorrere di lato con il dito cambia pagina
   (function () {
-    var x0 = null, y0 = 0, t0 = 0, NO = 'canvas,#calza,.parete,.mj-tastiera,.mj-titoli,.tavolo,#polaroid,.lightbox,.menu-tendina,.lettura,.carta-zoom,.foglio,input,textarea,[data-noswipe]';
+    var x0 = null, y0 = 0, t0 = 0, NO = 'canvas,#calza,.parete,.mj-tastiera,.mj-titoli,.tavolo,#polaroid,.lightbox,.boud-striscia,.boud-visore,.menu-tendina,.lettura,.carta-zoom,.foglio,input,textarea,[data-noswipe]';
     scena.addEventListener('touchstart', function (e) {
       x0 = null;
       if (stato.fase !== 2 || e.touches.length !== 1 || e.target.closest(NO)) return;

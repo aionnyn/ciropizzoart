@@ -93,6 +93,8 @@ window.TESTI = {
     prom1: 'Riservatezza totale',
     prom2: 'Gli scatti restano tuoi',
     prom3: 'Nulla si pubblica senza il tuo sì',
+    boud_gal: 'Dal portfolio',
+    boud_gal_hint: 'Tocca una foto per vederla grande',
 
     /* II · oro */
     nome_oro: 'Fotografia e ritratto',
@@ -373,6 +375,8 @@ window.TESTI = {
     prom1: 'Total discretion',
     prom2: 'Your photos stay yours',
     prom3: 'Nothing is published without your yes',
+    boud_gal: 'From the portfolio',
+    boud_gal_hint: 'Tap a photo to see it large',
 
     nome_oro: 'Photography & portrait',
     oro_titolo: 'Fine portraiture',

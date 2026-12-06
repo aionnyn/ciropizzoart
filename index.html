@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2026112836">
+<link rel="stylesheet" href="css/style.css?v=2026120601">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Ciro Pizzo Art",
  "description":"Fotografia, pittura, ritratto e boudoir. Il tempo passa, una foto resta.",
@@ -268,6 +268,11 @@
       <div class="svelato" id="calza-testo">
         <p class="testo" data-t="boud_testo"></p>
         <div class="promesse"><span data-t="prom1"></span><span data-t="prom2"></span><span data-t="prom3"></span></div>
+      </div>
+      <div class="boud-galleria comp r2">
+        <span class="etichetta" data-t="boud_gal"></span>
+        <div class="boud-striscia" id="boud-striscia" data-noswipe></div>
+        <span class="suggerimento" data-t="boud_gal_hint"></span>
       </div>
     </div>
   </section>
@@ -698,6 +703,15 @@
     </div>
   </div>
 
+  <!-- Boudoir: foto da vicino -->
+  <div class="boud-visore" id="boud-visore" hidden role="dialog" aria-modal="true" data-noswipe>
+    <figure class="bv-foto" id="bv-foto"><img id="bv-img" alt=""></figure>
+    <button type="button" class="bv-chiudi" id="bv-chiudi" data-t-aria="chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="bv-freccia sx" id="bv-prec" data-t-aria="quadro_prec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="bv-freccia dx" id="bv-succ" data-t-aria="quadro_succ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span class="bv-conta" id="bv-conta"></span>
+  </div>
+
   <!-- Quadro da vicino (galleria) -->
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
     <button type="button" class="tondo chiudi" data-azione="chiudi-quadro" data-t-aria="chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -711,8 +725,8 @@
   </div>
 </div>
 
-<script src="js/testi.js?v=2026112836"></script>
-<script src="js/contenuti.js?v=2026112836"></script>
-<script src="js/app.js?v=2026112836"></script>
+<script src="js/testi.js?v=2026120601"></script>
+<script src="js/contenuti.js?v=2026120601"></script>
+<script src="js/app.js?v=2026120601"></script>
 </body>
 </html>
