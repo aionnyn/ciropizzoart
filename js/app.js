@@ -809,17 +809,113 @@
 
   /* ================= BOUDOIR · le foto ================= */
   (function () {
-    var lista = SITO.boudoir || [], str = $('#boud-striscia'), vis = $('#boud-visore');
-    if (!str || !vis || !lista.length) return;
+    var lista = SITO.boudoir || [], mazzo = $('#boud-mazzo'), vis = $('#boud-visore');
+    if (!mazzo || !vis || !lista.length) return;
     var ora = 0, aperto = false;
+    var ordine = lista.map(function (_, k) { return k; });   // ordine[0] = foto in cima
+    var carte = [], pose = [];
+    function caso(a, b) { return a + Math.random() * (b - a); }
+    function nuovePose() { pose = lista.map(function () { return { x: caso(-26, 26), y: caso(-16, 16), r: caso(-11, 11) }; }); }
+    nuovePose();
     lista.forEach(function (f, k) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Boudoir ' + (k + 1) + ' / ' + lista.length);
-      b.innerHTML = '<img src="' + f + '-p.jpg" alt="Boudoir · Ciro Pizzo" loading="lazy">';
-      b.addEventListener('click', function () { apri(k); });
-      str.appendChild(b);
+      var c = document.createElement('div');
+      c.className = 'carta nascosta';
+      c.setAttribute('data-n', (k + 1) + ' / ' + lista.length);
+      c.setAttribute('role', 'button'); c.setAttribute('tabindex', '-1');
+      c.setAttribute('aria-label', 'Boudoir ' + (k + 1) + ' / ' + lista.length);
+      c.innerHTML = '<img src="' + f + '-p.jpg" alt="Boudoir · Ciro Pizzo" draggable="false">';
+      mazzo.appendChild(c); carte.push(c);
     });
+    function disponi() {
+      ordine.forEach(function (k, pos) {
+        var c = carte[k], p = pose[k], cima = pos === 0;
+        c.style.zIndex = String(100 - pos);
+        c.style.setProperty('--x', (cima ? p.x * .25 : p.x) + 'px');
+        c.style.setProperty('--y', (cima ? 0 : p.y + pos * 2) + 'px');
+        c.style.setProperty('--r', (cima ? p.r * .25 : p.r) + 'deg');
+        c.style.setProperty('--sc', String(1 - Math.min(pos, 6) * .015));
+        c.classList.toggle('cima', cima);
+        c.classList.toggle('nascosta', pos > 6);
+        c.tabIndex = cima ? 0 : -1;
+      });
+    }
+    // all'arrivo nella pagina le foto vengono "distribuite" dal basso, una dopo l'altra
+    function distribuisci() {
+      mazzo.classList.add('distribuisce');
+      ordine.forEach(function (k, pos) {
+        var c = carte[k];
+        c.style.setProperty('--y', '420px'); c.style.setProperty('--r', caso(-40, 40) + 'deg');
+        c.classList.add('nascosta');
+      });
+      void mazzo.offsetWidth;
+      ordine.slice().reverse().forEach(function (k, n) { setTimeout(function () { carte[k].classList.remove('nascosta'); if (n === ordine.length - 1) disponi(); else {
+        var pos = ordine.indexOf(k), p = pose[k];
+        carte[k].style.zIndex = String(100 - pos);
+        carte[k].style.setProperty('--x', p.x + 'px'); carte[k].style.setProperty('--y', p.y + 'px'); carte[k].style.setProperty('--r', p.r + 'deg');
+        if (pos > 6) carte[k].classList.add('nascosta');
+      } }, 90 * n); });
+      setTimeout(function () { mazzo.classList.remove('distribuisce'); disponi(); }, 90 * ordine.length + 800);
+    }
+    var visto = false;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (v, o) { if (v[0].isIntersecting && !visto) { visto = true; distribuisci(); o.disconnect(); } }, { threshold: .25 }).observe(mazzo);
+    } else { disponi(); }
+    // lancia via la foto in cima: va in fondo al mazzo
+    function lancia(dir) {
+      var k = ordine[0], c = carte[k];
+      c.classList.remove('tira'); c.classList.add('vola');
+      c.style.setProperty('--x', (dir * (window.innerWidth * .9)) + 'px');
+      c.style.setProperty('--y', caso(-60, 60) + 'px');
+      c.style.setProperty('--r', (dir * caso(25, 45)) + 'deg');
+      ordine.push(ordine.shift());
+      setTimeout(function () { c.classList.remove('vola'); disponi(); }, 380);
+      setTimeout(function () { var n = ordine[0]; carte[n].style.setProperty('--sc', '1.04'); setTimeout(disponi, 160); }, 60);
+    }
+    function richiama() { // l'ultima foto torna in cima
+      ordine.unshift(ordine.pop());
+      var c = carte[ordine[0]];
+      c.classList.add('tira'); c.style.zIndex = '101';
+      c.style.setProperty('--x', (-window.innerWidth * .9) + 'px'); c.style.setProperty('--r', '-35deg'); c.classList.remove('nascosta');
+      void c.offsetWidth; c.classList.remove('tira'); disponi();
+    }
+    function mescola() {
+      var b = $('#mazzo-mescola'); b.classList.remove('gira'); void b.offsetWidth; b.classList.add('gira');
+      for (var a = ordine.length - 1; a > 0; a--) { var z = Math.floor(Math.random() * (a + 1)), t = ordine[a]; ordine[a] = ordine[z]; ordine[z] = t; }
+      nuovePose();
+      carte.forEach(function (c) { c.classList.remove('nascosta'); c.style.setProperty('--x', caso(-140, 140) + 'px'); c.style.setProperty('--y', caso(-90, 90) + 'px'); c.style.setProperty('--r', caso(-50, 50) + 'deg'); });
+      setTimeout(disponi, 420);
+    }
+    // trascinamento con il dito o il mouse
+    var tir = null;
+    mazzo.addEventListener('pointerdown', function (e) {
+      var c = carte[ordine[0]], r = c.getBoundingClientRect();   // sempre la foto in cima (la scena in 3D può ingannare il bersaglio)
+      if (e.clientX < r.left - 20 || e.clientX > r.right + 20 || e.clientY < r.top - 20 || e.clientY > r.bottom + 20) return;
+      tir = { c: c, x0: e.clientX, y0: e.clientY, dx: 0, dy: 0, id: e.pointerId, mosso: false };
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!tir || e.pointerId !== tir.id) return;
+      tir.dx = e.clientX - tir.x0; tir.dy = e.clientY - tir.y0;
+      if (!tir.mosso && Math.abs(tir.dx) > 6 && Math.abs(tir.dx) > Math.abs(tir.dy)) { tir.mosso = true; tir.c.classList.add('tira'); try { tir.c.setPointerCapture(tir.id); } catch (er) {} }
+      if (!tir.mosso) return;
+      tir.c.style.setProperty('--x', tir.dx + 'px');
+      tir.c.style.setProperty('--y', tir.dy * .4 + 'px');
+      tir.c.style.setProperty('--r', tir.dx / 14 + 'deg');
+    });
+    function fine(e) {
+      if (!tir || (e && e.pointerId !== tir.id)) return;
+      var t = tir; tir = null;
+      if (!t.mosso) { if (e && e.type === 'pointerup' && Math.abs(t.dy) < 8) apri(ordine[0]); return; }
+      if (Math.abs(t.dx) > 70) lancia(t.dx > 0 ? 1 : -1); else { t.c.classList.remove('tira'); disponi(); }
+    }
+    window.addEventListener('pointerup', fine);
+    window.addEventListener('pointercancel', function (e) { if (tir && tir.mosso) fine(e); else tir = null; });
+    mazzo.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(ordine[0]); }
+      else if (e.key === 'ArrowRight') lancia(1); else if (e.key === 'ArrowLeft') richiama();
+    });
+    $('#mazzo-succ').addEventListener('click', function () { lancia(1); });
+    $('#mazzo-prec').addEventListener('click', richiama);
+    $('#mazzo-mescola').addEventListener('click', mescola);
     function mostra(k) {
       ora = (k + lista.length) % lista.length;
       var img = $('#bv-img'), fig = $('#bv-foto');
@@ -1227,7 +1323,7 @@
   }
   // sul telefono: scorrere di lato con il dito cambia pagina
   (function () {
-    var x0 = null, y0 = 0, t0 = 0, NO = 'canvas,#calza,.parete,.mj-tastiera,.mj-titoli,.tavolo,#polaroid,.lightbox,.boud-striscia,.boud-visore,.menu-tendina,.lettura,.carta-zoom,.foglio,input,textarea,[data-noswipe]';
+    var x0 = null, y0 = 0, t0 = 0, NO = 'canvas,#calza,.parete,.mj-tastiera,.mj-titoli,.tavolo,#polaroid,.lightbox,.boud-mazzo,.mazzo-comandi,.boud-visore,.menu-tendina,.lettura,.carta-zoom,.foglio,input,textarea,[data-noswipe]';
     scena.addEventListener('touchstart', function (e) {
       x0 = null;
       if (stato.fase !== 2 || e.touches.length !== 1 || e.target.closest(NO)) return;

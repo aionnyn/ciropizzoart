@@ -1328,15 +1328,31 @@ button.btn-social:hover{transform:translateY(-2px)}
 
 /* ===== Boudoir: striscia di foto e visore ===== */
 .boud-galleria{width:100%;margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.boud-striscia{width:100vw;max-width:1180px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 8vw 18px;
-  -webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
-.boud-striscia::-webkit-scrollbar{display:none}
-.boud-striscia button{flex:0 0 auto;height:min(46vh,340px);padding:0;border:0;background:#1a0b0c;border-radius:3px;overflow:hidden;cursor:zoom-in;
-  scroll-snap-align:center;box-shadow:0 14px 30px rgba(0,0,0,.42),0 0 0 1px rgba(240,213,140,.35);transition:transform .35s ease,box-shadow .35s ease}
-.boud-striscia button:hover{transform:translateY(-4px);box-shadow:0 20px 36px rgba(0,0,0,.5),0 0 0 1px rgba(240,213,140,.8)}
-.boud-striscia img{display:block;height:100%;width:auto}
-@media (min-width:900px){.boud-striscia{padding:6px 40px 18px}.boud-striscia button{height:min(50vh,420px)}}
-
+/* il mazzo: foto stampate e sparse, da lanciare via una alla volta */
+.boud-mazzo{position:relative;width:min(92vw,620px);height:min(64vh,500px);margin:6px auto 0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.carta{position:absolute;left:50%;top:50%;padding:9px 9px 30px;background:#F7EFE4;border-radius:2px;cursor:grab;
+  box-shadow:0 18px 36px rgba(40,0,6,.42),0 2px 5px rgba(0,0,0,.25);
+  transform:translate(-50%,-50%) translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg)) scale(var(--sc,1));
+  transition:transform .55s cubic-bezier(.2,.9,.25,1.15),opacity .4s ease,box-shadow .3s ease;will-change:transform}
+.carta img{display:block;max-width:min(76vw,460px);max-height:min(50vh,390px);width:auto;height:auto;pointer-events:none;-webkit-user-drag:none}
+.carta::after{content:attr(data-n);position:absolute;left:0;right:0;bottom:7px;text-align:center;color:#8a5a4c;
+  font:italic 13px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.12em}
+.carta.cima{box-shadow:0 26px 50px rgba(40,0,6,.5),0 3px 8px rgba(0,0,0,.3)}
+.carta.tira{transition:none;cursor:grabbing}
+.carta.vola{transition:transform .5s cubic-bezier(.4,0,.8,.6),opacity .5s ease}
+.carta.nascosta{opacity:0}
+.boud-mazzo.distribuisce .carta{transition:transform .8s cubic-bezier(.2,.9,.25,1.1),opacity .5s ease}
+.mazzo-comandi{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
+.mazzo-btn,.mazzo-mescola{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;color:#F6E2A6;
+  background:rgba(30,6,8,.35);box-shadow:inset 0 0 0 1px rgba(240,213,140,.7);transition:background .2s ease,transform .2s ease}
+.mazzo-btn{width:44px;height:44px;border-radius:50%}
+.mazzo-mescola{height:44px;padding:0 20px;border-radius:22px;font:500 12px/1 inherit;letter-spacing:.22em;text-transform:uppercase}
+.mazzo-btn:hover,.mazzo-mescola:hover{background:rgba(30,6,8,.6)}
+.mazzo-mescola:active{transform:scale(.95)}
+.mazzo-btn svg,.mazzo-mescola svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mazzo-mescola.gira svg{animation:giraIcona .6s ease}
+@keyframes giraIcona{to{transform:rotate(360deg)}}
+@media (min-width:900px){.boud-mazzo{height:min(66vh,560px)}.carta img{max-height:min(54vh,440px)}}
 .boud-visore{position:fixed;inset:0;z-index:90;background:radial-gradient(ellipse at center,rgba(40,10,12,.985),rgba(8,4,5,.995));
   display:flex;align-items:center;justify-content:center;animation:bvApre .35s ease both}
 .boud-visore[hidden]{display:none}

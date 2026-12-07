@@ -94,7 +94,8 @@ window.TESTI = {
     prom2: 'Gli scatti restano tuoi',
     prom3: 'Nulla si pubblica senza il tuo sì',
     boud_gal: 'Dal portfolio',
-    boud_gal_hint: 'Tocca una foto per vederla grande',
+    boud_gal_hint: 'Lancia via la foto con il dito · toccala per vederla grande',
+    boud_mescola: 'Mescola',
 
     /* II · oro */
     nome_oro: 'Fotografia e ritratto',
@@ -376,7 +377,8 @@ window.TESTI = {
     prom2: 'Your photos stay yours',
     prom3: 'Nothing is published without your yes',
     boud_gal: 'From the portfolio',
-    boud_gal_hint: 'Tap a photo to see it large',
+    boud_gal_hint: 'Flick the photo away with your finger · tap it to see it large',
+    boud_mescola: 'Shuffle',
 
     nome_oro: 'Photography & portrait',
     oro_titolo: 'Fine portraiture',
