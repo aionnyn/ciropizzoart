@@ -813,7 +813,7 @@
     if (!mazzo || !vis || !lista.length) return;
     var ora = 0, aperto = false;
     var ordine = lista.map(function (_, k) { return k; });   // ordine[0] = foto in cima
-    var carte = [], pose = [];
+    var carte = [], pose = [], visto = false;
     function caso(a, b) { return a + Math.random() * (b - a); }
     function nuovePose() { pose = lista.map(function () { return { x: caso(-26, 26), y: caso(-16, 16), r: caso(-11, 11) }; }); }
     nuovePose();
@@ -826,19 +826,24 @@
       c.innerHTML = '<img src="' + f + '-p.jpg" alt="Boudoir · Ciro Pizzo" draggable="false">';
       mazzo.appendChild(c); carte.push(c);
     });
+    // a ventaglio: la foto in cima al centro, le altre aperte a destra e a sinistra
     function disponi() {
+      var largo = window.innerWidth >= 700, quante = largo ? 7 : 5, passo = largo ? 9 : 8;
       ordine.forEach(function (k, pos) {
-        var c = carte[k], p = pose[k], cima = pos === 0;
-        c.style.zIndex = String(100 - pos);
-        c.style.setProperty('--x', (cima ? p.x * .25 : p.x) + 'px');
-        c.style.setProperty('--y', (cima ? 0 : p.y + pos * 2) + 'px');
-        c.style.setProperty('--r', (cima ? p.r * .25 : p.r) + 'deg');
-        c.style.setProperty('--sc', String(1 - Math.min(pos, 6) * .015));
+        var c = carte[k], cima = pos === 0;
+        var lato = pos % 2 ? 1 : -1, giro = Math.ceil(pos / 2);     // 0, +1, -1, +2, -2 ...
+        var ang = pos === 0 ? 0 : lato * giro * passo;
+        c.style.zIndex = String(100 - giro * 2 - (lato > 0 ? 0 : 1));
+        c.style.setProperty('--x', '0px');
+        c.style.setProperty('--y', (giro * 6 - 14) + 'px');
+        c.style.setProperty('--r', ang + 'deg');
+        c.style.setProperty('--sc', String(1 - giro * .03));
         c.classList.toggle('cima', cima);
-        c.classList.toggle('nascosta', pos > 6);
+        c.classList.toggle('nascosta', pos >= quante);
         c.tabIndex = cima ? 0 : -1;
       });
     }
+    window.addEventListener('resize', function () { if (visto) disponi(); });
     // all'arrivo nella pagina le foto vengono "distribuite" dal basso, una dopo l'altra
     function distribuisci() {
       mazzo.classList.add('distribuisce');
@@ -856,7 +861,6 @@
       } }, 90 * n); });
       setTimeout(function () { mazzo.classList.remove('distribuisce'); disponi(); }, 90 * ordine.length + 800);
     }
-    var visto = false;
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (v, o) { if (v[0].isIntersecting && !visto) { visto = true; distribuisci(); o.disconnect(); } }, { threshold: .25 }).observe(mazzo);
     } else { disponi(); }
