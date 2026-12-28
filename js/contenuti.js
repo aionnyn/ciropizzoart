@@ -32,6 +32,7 @@ window.SITO = {
   /* ---------- TECNICHE: i filtri sopra la galleria ----------
      Un filtro compare solo se c'è almeno un'opera di quel tipo. */
   tecniche: [
+    { id: 'fineart',  it: 'Fine Art',   en: 'Fine Art' },
     { id: 'foto',     it: 'Fotografia', en: 'Photography' },
     { id: 'pittura',  it: 'Pittura',    en: 'Painting' },
     { id: 'boudoir',  it: 'Boudoir',    en: 'Boudoir' },
@@ -51,12 +52,17 @@ window.SITO = {
     // ★ Caselle vuote "Coming soon": quando arrivano le opere di Ciro,
     //   scrivi il percorso in foto e il titolo, per esempio:
     //   { foto: 'foto/galleria/diva.jpg', titolo: 'La diva', tipo: 'boudoir', anno: '2026', en: { titolo: 'The diva' } },
-    { foto: '', titolo: '', tipo: 'foto' },
-    { foto: '', titolo: '', tipo: 'foto' },
-    { foto: '', titolo: '', tipo: 'foto' },
-    { foto: '', titolo: '', tipo: 'foto' },
-    { foto: '', titolo: '', tipo: 'foto' },
-    { foto: '', titolo: '', tipo: 'foto' }
+    { foto: 'foto/galleria/fa-invito.jpg', titolo: 'L’invito', tipo: 'fineart', en: { titolo: 'The invitation' } },
+    { foto: 'foto/galleria/fa-giustizia.jpg', titolo: 'La Giustizia', tipo: 'fineart', en: { titolo: 'Justice' } },
+    { foto: 'foto/galleria/fa-pescatore.jpg', titolo: 'Il pescatore', tipo: 'fineart', en: { titolo: 'The fisherman' } },
+    { foto: 'foto/galleria/fa-vaso-rosso.jpg', titolo: 'Il vaso rosso', tipo: 'fineart', en: { titolo: 'The red vase' } },
+    { foto: 'foto/galleria/fa-due-profili.jpg', titolo: 'Due profili', tipo: 'fineart', en: { titolo: 'Two profiles' } },
+    { foto: 'foto/galleria/fa-fungo-albero.jpg', titolo: 'Il fungo e l’albero', tipo: 'fineart', en: { titolo: 'The mushroom and the tree' } },
+    { foto: 'foto/galleria/fa-bolle-musica.jpg', titolo: 'Bolle di musica', tipo: 'fineart', en: { titolo: 'Bubbles of music' } },
+    { foto: 'foto/galleria/fa-chiave-caffe.jpg', titolo: 'Chiave di caffè', tipo: 'fineart', en: { titolo: 'Coffee clef' } },
+    { foto: 'foto/galleria/fa-luce-blu.jpg', titolo: 'Luce blu', tipo: 'fineart', en: { titolo: 'Blue light' } },
+    { foto: 'foto/galleria/fa-pane-memoria.jpg', titolo: 'Pane e memoria', tipo: 'fineart', en: { titolo: 'Bread and memory' } },
+    { foto: 'foto/galleria/fa-vaso-castello.jpg', titolo: 'Il vaso e il castello', tipo: 'fineart', en: { titolo: 'The vase and the castle' } }
   ],
 
   /* ---------- RITRATTI: le foto che escono dalla macchina fotografica ----------
