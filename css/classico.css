@@ -1,0 +1,98 @@
+/* =====================================================================
+   CLASSICO — galleria museale, ornamenti greco-romani, più fluidità.
+   Questo foglio si carica dopo style.css e lo corregge: per tornare
+   indietro basta togliere il <link> a classico.css in index.html.
+   ===================================================================== */
+
+:root{
+  --oro-museo:#C9A96B;
+  --oro-museo-chiaro:#E6CF9A;
+  --avorio:#F1E8D6;
+  --romano:'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  /* la greca (meandro) in oro, usata come fregio */
+  --greca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10' fill='none' stroke='%23C9A96B' stroke-width='1.1' stroke-linecap='square'%3E%3Cpath d='M0 9.5H3V1.5H11V6.5H7V4.5'/%3E%3Cpath d='M10 9.5H13V1.5H21V6.5H17V4.5'/%3E%3C/svg%3E");
+}
+
+/* ---------- FLUIDITÀ ---------- */
+/* le sale che non stai guardando restano ferme: niente animazioni nascoste che consumano */
+.camera:not(.attiva) *,.camera:not(.attiva)::before,.camera:not(.attiva)::after{animation-play-state:paused!important}
+/* sul telefono niente vetri sfocati (pesano molto sul processore): fondi pieni al loro posto */
+@media (max-width:760px),(hover:none){
+  *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .lingue,.menu-btn,.carrello-btn,.navigazione,.foglio-carta{background-color:rgba(12,9,8,.92)!important}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---------- MENO RUMORE ---------- */
+.scorri-giu,#suggerimento,.mappa-aiuto,.boud-galleria .suggerimento{display:none!important}
+.suggerimento.lampeggia{font-size:16px;opacity:.8}
+
+/* ---------- CARATTERI ROMANI ---------- */
+.etichetta,.mappa-tit,.album-sotto,.targhetta small,.sottotitolo-romano{font-family:var(--romano);font-weight:400;letter-spacing:.34em}
+.etichetta{font-size:12px;color:var(--oro-museo)}
+/* sotto ogni etichetta, un fregio a greca */
+.etichetta::after{content:"";display:block;width:96px;height:8px;margin:12px auto 2px;background:var(--greca) repeat-x left center/16px 8px;opacity:.85}
+.album-sotto::after{content:none}
+.titolo{font-weight:400;letter-spacing:.005em}
+.numero{font-family:var(--romano);font-style:normal;font-size:40px;color:var(--oro-museo)}
+
+/* ---------- PULSANTI: lastre sobrie, angoli vivi ---------- */
+.btn-scuro,.btn-oro,.btn-rosso,.btn-linea,.btn-nero,.btn-trasp,.menu-btn,.mazzo-mescola,.prossima,.pacchetto,.btn-social{border-radius:2px!important}
+.btn-scuro,.btn-oro,.btn-linea,.btn-nero,.btn-trasp,.mazzo-mescola{font-family:var(--romano);letter-spacing:.24em}
+.btn-oro,.btn-scuro{background:transparent;border:1px solid rgba(201,169,107,.7);color:var(--oro-museo-chiaro)}
+.btn-oro:hover,.btn-scuro:hover{background:rgba(201,169,107,.1)}
+.menu-btn{font-family:var(--romano);letter-spacing:.26em;border-color:rgba(241,232,214,.35)}
+.carrello-btn{border-radius:2px;border-color:rgba(241,232,214,.35)}
+.carrello-btn b{border-radius:2px;background:#8E1B2A}
+.lingue{border-radius:2px}
+.lingue button{font-family:var(--romano)}
+
+/* ---------- LA MAPPA DELLE SALE (home) ---------- */
+.mappa-griglia{gap:1px;background:rgba(201,169,107,.22);border:1px solid rgba(201,169,107,.22)}
+.tessera,.tessera[data-gruppo="shop"]{border:none;border-radius:0;min-height:96px;background:#0F0C0A;padding:16px 16px 14px}
+.tessera:hover,.tessera:focus-visible{transform:none;background:#17120E}
+.tessera::after{content:"";top:14px;right:14px;width:14px;height:7px;background:var(--greca) no-repeat center/14px 7px;opacity:.7}
+.tessera b{font-family:var(--romano);font-style:normal;font-size:14px;letter-spacing:.14em;color:var(--oro-museo)}
+.tessera span{font-size:20px;color:var(--avorio)}
+.tessera small{font-family:var(--romano);letter-spacing:.2em;opacity:.55}
+
+/* ---------- NAVIGAZIONE IN BASSO ---------- */
+.punti button{border-radius:0;font-family:var(--romano);font-style:normal;font-size:13px;letter-spacing:.06em}
+.punti button[aria-current="true"]{background:transparent;color:var(--oro-museo);box-shadow:inset 0 -1px 0 var(--oro-museo)}
+.navigazione{border-radius:2px!important}
+
+/* ---------- LE OPERE: cornici da museo, targhette di bronzo ---------- */
+.cornice{padding:12px;background:linear-gradient(135deg,#5E4517 0%,#C9A96B 22%,#7E5E24 45%,#D8BE84 62%,#6B4F1C 82%,#B8975A 100%);
+  box-shadow:0 26px 50px rgba(0,0,0,.6),inset 0 0 0 1px #3A2A0E,inset 0 0 0 5px rgba(255,240,200,.18)}
+.cornice-labbro{border:2px solid #24190A}
+.quadro img{filter:none}
+.targhetta{border-radius:1px;min-width:170px;padding:9px 20px 8px;color:#2A1D0B;
+  background:linear-gradient(180deg,#D9C08A,#B8975A 55%,#9C7C42);box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 0 0 1px rgba(60,40,10,.5),inset 0 0 0 3px rgba(255,240,200,.25)}
+.targhetta b{font-family:var(--romano);font-weight:500;font-size:15px;letter-spacing:.16em;text-transform:uppercase}
+.targhetta small{letter-spacing:.22em;font-size:9px}
+.filtri button{border-radius:0!important;font-family:var(--romano);letter-spacing:.22em}
+/* icona della raccolta: tempietto classico (frontone e colonne) */
+.album-pila{border-radius:0;width:36px;height:36px;
+  background:rgba(14,10,8,.66) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E6CF9A' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M3 9 12 4l9 5H3Z'/%3E%3Cpath d='M5 9v9M9.7 9v9M14.3 9v9M19 9v9'/%3E%3Cpath d='M3 18.5h18M2 21h20'/%3E%3C/svg%3E") center/20px no-repeat;
+  box-shadow:inset 0 0 0 1px rgba(230,207,154,.55)}
+
+/* ---------- RACCOLTE E VISORE ---------- */
+.album-titolo{font-family:var(--romano);font-weight:400;letter-spacing:.08em}
+.album-testa{border-bottom:none;position:relative}
+.album-testa::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:8px;background:var(--greca) repeat-x left center/16px 8px;opacity:.5}
+.bv-chiudi,.bv-freccia,.mazzo-btn{border-radius:2px!important}
+.bv-conta{font-family:var(--romano);font-style:normal;font-size:13px;letter-spacing:.3em}
+
+/* ---------- ORNAMENTO: alloro accanto al titolo della home ---------- */
+.alloro{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px)}
+.alloro svg{width:clamp(34px,5vw,58px);height:auto;flex:0 0 auto;color:var(--oro-museo);opacity:.9}
+.alloro svg.dx{transform:scaleX(-1)}
+
+/* le sale verdi: il verde resta solo sul tavolo da gioco, la stanza è scura */
+.camera.feltro{background:radial-gradient(ellipse at 50% 35%,#18221C 0%,#0E1411 60%,#080B09 100%)}
+.camera.feltro::before{opacity:.06}
+/* angoli vivi su schede e pulsanti (restano tondi solo gli oggetti: moneta, lancette, tavolo, macchina) */
+.prossima,.conta,.foglio-carta,.premio,.risposta,.scena-tua,.pacchetto,.domanda,.prodotto,.menu-shop,.menu-prenota,.bv-btn,.biglietto,
+.tondo,.passo,.pens-filtri button,.tavolozza-lbl,.fumetto-scatto,[class*="passo"]{border-radius:2px!important}
+.pens-filtri button,.tavolozza-lbl,.fumetto-scatto{font-family:var(--romano);letter-spacing:.2em}
+.pacchetto li::before{border-radius:0;width:6px;height:6px;transform:rotate(45deg);background:var(--oro-museo)}
