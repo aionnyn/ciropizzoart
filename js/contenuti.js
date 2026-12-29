@@ -33,6 +33,7 @@ window.SITO = {
      Un filtro compare solo se c'è almeno un'opera di quel tipo. */
   tecniche: [
     { id: 'fineart',  it: 'Fine Art',   en: 'Fine Art' },
+    { id: 'adv',      it: 'ADV',        en: 'ADV' },
     { id: 'foto',     it: 'Fotografia', en: 'Photography' },
     { id: 'pittura',  it: 'Pittura',    en: 'Painting' },
     { id: 'boudoir',  it: 'Boudoir',    en: 'Boudoir' },
@@ -52,17 +53,8 @@ window.SITO = {
     // ★ Caselle vuote "Coming soon": quando arrivano le opere di Ciro,
     //   scrivi il percorso in foto e il titolo, per esempio:
     //   { foto: 'foto/galleria/diva.jpg', titolo: 'La diva', tipo: 'boudoir', anno: '2026', en: { titolo: 'The diva' } },
-    { foto: 'foto/galleria/fa-invito.jpg', titolo: 'L’invito', tipo: 'fineart', en: { titolo: 'The invitation' } },
-    { foto: 'foto/galleria/fa-giustizia.jpg', titolo: 'La Giustizia', tipo: 'fineart', en: { titolo: 'Justice' } },
-    { foto: 'foto/galleria/fa-pescatore.jpg', titolo: 'Il pescatore', tipo: 'fineart', en: { titolo: 'The fisherman' } },
-    { foto: 'foto/galleria/fa-vaso-rosso.jpg', titolo: 'Il vaso rosso', tipo: 'fineart', en: { titolo: 'The red vase' } },
-    { foto: 'foto/galleria/fa-due-profili.jpg', titolo: 'Due profili', tipo: 'fineart', en: { titolo: 'Two profiles' } },
-    { foto: 'foto/galleria/fa-fungo-albero.jpg', titolo: 'Il fungo e l’albero', tipo: 'fineart', en: { titolo: 'The mushroom and the tree' } },
-    { foto: 'foto/galleria/fa-bolle-musica.jpg', titolo: 'Bolle di musica', tipo: 'fineart', en: { titolo: 'Bubbles of music' } },
-    { foto: 'foto/galleria/fa-chiave-caffe.jpg', titolo: 'Chiave di caffè', tipo: 'fineart', en: { titolo: 'Coffee clef' } },
-    { foto: 'foto/galleria/fa-luce-blu.jpg', titolo: 'Luce blu', tipo: 'fineart', en: { titolo: 'Blue light' } },
-    { foto: 'foto/galleria/fa-pane-memoria.jpg', titolo: 'Pane e memoria', tipo: 'fineart', en: { titolo: 'Bread and memory' } },
-    { foto: 'foto/galleria/fa-vaso-castello.jpg', titolo: 'Il vaso e il castello', tipo: 'fineart', en: { titolo: 'The vase and the castle' } }
+    { foto: 'foto/album/fineart/01.jpg', titolo: 'Fine Art', tipo: 'fineart', album: 'fineart', en: { titolo: 'Fine Art' } },
+    { foto: 'foto/album/adv/10.jpg', titolo: 'ADV', tipo: 'adv', album: 'adv', en: { titolo: 'ADV' } }
   ],
 
   /* ---------- RITRATTI: le foto che escono dalla macchina fotografica ----------
@@ -91,6 +83,50 @@ window.SITO = {
     'foto/boudoir/boudoir-11',
     'foto/boudoir/boudoir-12'
   ],
+
+  /* ---------- ALBUM: un quadro sulla parete delle opere apre tutte le sue foto (griglia come la galleria del telefono).
+     foto senza estensione: -p.jpg miniatura, .jpg grande ---------- */
+  album: {
+    fineart: { titolo: 'Fine Art', sotto: 'Fotografia d’autore', en: { titolo: 'Fine Art', sotto: 'Fine-art photography' },
+      foto: [
+        { foto: 'foto/album/fineart/01', titolo: 'L’invito', en: 'The invitation' },
+        { foto: 'foto/album/fineart/02', titolo: 'La Giustizia', en: 'Justice' },
+        { foto: 'foto/album/fineart/03', titolo: 'Il pescatore', en: 'The fisherman' },
+        { foto: 'foto/album/fineart/04', titolo: 'Il vaso rosso', en: 'The red vase' },
+        { foto: 'foto/album/fineart/05', titolo: 'Due profili', en: 'Two profiles' },
+        { foto: 'foto/album/fineart/06', titolo: 'Il fungo e l’albero', en: 'The mushroom and the tree' },
+        { foto: 'foto/album/fineart/07', titolo: 'Bolle di musica', en: 'Bubbles of music' },
+        { foto: 'foto/album/fineart/08', titolo: 'Chiave di caffè', en: 'Coffee clef' },
+        { foto: 'foto/album/fineart/09', titolo: 'Luce blu', en: 'Blue light' },
+        { foto: 'foto/album/fineart/10', titolo: 'Pane e memoria', en: 'Bread and memory' },
+        { foto: 'foto/album/fineart/11', titolo: 'Il vaso e il castello', en: 'The vase and the castle' }
+      ] },
+    adv: { titolo: 'ADV', sotto: 'Gioielli · campagne pubblicitarie', en: { titolo: 'ADV', sotto: 'Jewellery · advertising campaigns' },
+      foto: [
+        { foto: 'foto/album/adv/01' },
+        { foto: 'foto/album/adv/02' },
+        { foto: 'foto/album/adv/03' },
+        { foto: 'foto/album/adv/04' },
+        { foto: 'foto/album/adv/05' },
+        { foto: 'foto/album/adv/06' },
+        { foto: 'foto/album/adv/07' },
+        { foto: 'foto/album/adv/08' },
+        { foto: 'foto/album/adv/09' },
+        { foto: 'foto/album/adv/10' },
+        { foto: 'foto/album/adv/11' },
+        { foto: 'foto/album/adv/12' },
+        { foto: 'foto/album/adv/13' },
+        { foto: 'foto/album/adv/14' },
+        { foto: 'foto/album/adv/15' },
+        { foto: 'foto/album/adv/16' },
+        { foto: 'foto/album/adv/17' },
+        { foto: 'foto/album/adv/18' },
+        { foto: 'foto/album/adv/19' },
+        { foto: 'foto/album/adv/20' },
+        { foto: 'foto/album/adv/21' },
+        { foto: 'foto/album/adv/22' }
+      ] }
+  },
 
   /* ---------- PACCHETTI (camera "Regala una scena") ----------
      ★ DA CONFERMARE CON CIRO: contenuti e prezzi.

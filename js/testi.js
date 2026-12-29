@@ -96,6 +96,8 @@ window.TESTI = {
     boud_gal: 'Dal portfolio',
     boud_gal_hint: 'Lancia via la foto con il dito · toccala per vederla grande',
     boud_mescola: 'Mescola',
+    album_foto: 'foto',
+    album_apri: 'Apri la raccolta',
 
     /* II · oro */
     nome_oro: 'Fotografia e ritratto',
@@ -379,6 +381,8 @@ window.TESTI = {
     boud_gal: 'From the portfolio',
     boud_gal_hint: 'Flick the photo away with your finger · tap it to see it large',
     boud_mescola: 'Shuffle',
+    album_foto: 'photos',
+    album_apri: 'Open the collection',
 
     nome_oro: 'Photography & portrait',
     oro_titolo: 'Fine portraiture',

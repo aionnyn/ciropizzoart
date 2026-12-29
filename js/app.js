@@ -767,6 +767,14 @@
           '<figcaption class="targhetta"><b>Coming soon</b><small>Ciro Pizzo Art</small></figcaption>';
         parete.appendChild(fig); return;
       }
+      var A = o.album && SITO.album && SITO.album[o.album];
+      if (A) {   // un quadro che contiene una raccolta: si apre la griglia di tutte le foto
+        var ba = el('button', { type: 'button', class: 'cornice', 'aria-label': t('album_apri') + ': ' + o.titolo, onclick: function () { apriAlbum(o.album); } });
+        ba.innerHTML = '<span class="cornice-labbro"><img src="' + esc(o.foto) + '" alt="' + esc(o.titolo) + '" loading="lazy"><span class="album-pila" aria-hidden="true"></span></span>';
+        fig.appendChild(ba);
+        fig.appendChild(el('figcaption', { class: 'targhetta' }, '<b>' + esc(o.titolo) + '</b><small>' + A.foto.length + ' ' + esc(t('album_foto')) + '</small>'));
+        parete.appendChild(fig); return;
+      }
       var btn = el('button', { type: 'button', class: 'cornice', 'aria-label': t('gal_apri') + ': ' + o.titolo, onclick: function () { mostraQuadro(k); } });
       btn.innerHTML = '<span class="cornice-labbro"><img src="' + esc(o.foto) + '" alt="' + esc(o.alt || o.titolo) + '" loading="lazy"></span>';
       fig.appendChild(btn);
@@ -797,6 +805,36 @@
     $('#lightbox').hidden = false;
   }
   function chiudiQuadro() { $('#lightbox').hidden = true; quadroAperto = -1; }
+  /* ---- raccolta: griglia di foto come sul telefono; tocco su una foto = vista grande con frecce ---- */
+  var albumAperto = '';
+  function apriAlbum(id) {
+    var A = SITO.album[id]; if (!A) return;
+    albumAperto = id;
+    var L = loc(A), g = $('#album-griglia'), basi = A.foto.map(function (f) { return f.foto; });
+    $('#album-titolo').textContent = L.titolo;
+    $('#album-sotto').textContent = L.sotto || '';
+    $('#album-conta').textContent = A.foto.length + ' ' + t('album_foto');
+    g.innerHTML = '';
+    A.foto.forEach(function (f, k) {
+      var tit = lingua === 'en' && f.en ? f.en : (f.titolo || '');
+      var b = el('button', { type: 'button', class: 'album-foto', 'aria-label': (tit || L.titolo) + ' · ' + (k + 1) + ' / ' + A.foto.length,
+        onclick: function () { if (window.apriVisore) window.apriVisore(basi, k); } });
+      b.innerHTML = '<img src="' + esc(f.foto) + '-p.jpg" alt="' + esc(tit || L.titolo) + '" loading="lazy">';
+      b.style.animationDelay = Math.min(k, 18) * 28 + 'ms';
+      g.appendChild(b);
+    });
+    var v = $('#album-vista'); v.classList.remove('esce'); v.hidden = false; g.scrollTop = 0;
+    $('#album-chiudi').focus({ preventScroll: true });
+  }
+  function chiudiAlbum() {
+    if (!albumAperto) return; albumAperto = '';
+    var v = $('#album-vista'); v.classList.add('esce');
+    setTimeout(function () { v.hidden = true; v.classList.remove('esce'); }, 280);
+  }
+  $('#album-chiudi').addEventListener('click', chiudiAlbum);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && albumAperto && $('#boud-visore').hidden) { e.stopPropagation(); chiudiAlbum(); }
+  }, true);
   (function () {
     var x0 = null, lb = $('#lightbox');
     lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
@@ -908,13 +946,13 @@
     function fine(e) {
       if (!tir || (e && e.pointerId !== tir.id)) return;
       var t = tir; tir = null;
-      if (!t.mosso) { if (e && e.type === 'pointerup' && Math.abs(t.dy) < 8) apri(ordine[0]); return; }
+      if (!t.mosso) { if (e && e.type === 'pointerup' && Math.abs(t.dy) < 8) { lista = listaB; apri(ordine[0]); } return; }
       if (Math.abs(t.dx) > 70) lancia(t.dx > 0 ? 1 : -1); else { t.c.classList.remove('tira'); disponi(); }
     }
     window.addEventListener('pointerup', fine);
     window.addEventListener('pointercancel', function (e) { if (tir && tir.mosso) fine(e); else tir = null; });
     mazzo.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(ordine[0]); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lista = listaB; apri(ordine[0]); }
       else if (e.key === 'ArrowRight') lancia(1); else if (e.key === 'ArrowLeft') richiama();
     });
     $('#mazzo-succ').addEventListener('click', function () { lancia(1); });
@@ -928,6 +966,8 @@
       fig.classList.remove('pop'); void fig.offsetWidth; fig.classList.add('pop');
       new Image().src = lista[(ora + 1) % lista.length] + '.jpg';
     }
+    var listaB = lista;
+    window.apriVisore = function (l, k) { lista = l; apri(k); };
     function apri(k) { mostra(k); vis.classList.remove('esce'); vis.hidden = false; aperto = true; $('#bv-chiudi').focus({ preventScroll: true }); }
     function chiudi() {
       if (!aperto) return; aperto = false;
@@ -1327,7 +1367,7 @@
   }
   // sul telefono: scorrere di lato con il dito cambia pagina
   (function () {
-    var x0 = null, y0 = 0, t0 = 0, NO = 'canvas,#calza,.parete,.mj-tastiera,.mj-titoli,.tavolo,#polaroid,.lightbox,.boud-mazzo,.mazzo-comandi,.boud-visore,.menu-tendina,.lettura,.carta-zoom,.foglio,input,textarea,[data-noswipe]';
+    var x0 = null, y0 = 0, t0 = 0, NO = 'canvas,#calza,.parete,.mj-tastiera,.mj-titoli,.tavolo,#polaroid,.lightbox,.album-vista,.boud-mazzo,.mazzo-comandi,.boud-visore,.menu-tendina,.lettura,.carta-zoom,.foglio,input,textarea,[data-noswipe]';
     scena.addEventListener('touchstart', function (e) {
       x0 = null;
       if (stato.fase !== 2 || e.touches.length !== 1 || e.target.closest(NO)) return;
